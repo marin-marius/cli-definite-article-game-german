@@ -7,7 +7,7 @@ void game_loop(FILE *f)
 void display_table(void);
 void display_help(void);
 
-void throw_usage_error(void)
+void print_usage_error(void)
 {
   fprintf(stderr, "Invalid usage! Use 'artikel -h' for usage details.\n");
 }
@@ -29,29 +29,31 @@ int main(int argc, char *argv[])
   //processing the argument(s)
 
   //do we have one argument?
-  if(argc<2) { throw_usage_error(); return 1; }
+  if(argc<2) { print_usage_error(); return 1; }
   // does the argument have the right form?
-  if(argv[1][0]!='-' || argv[1][1] == '\0' || argv[1][2] != '\0') { throw_usage_error(); return 1; }
+  if(argv[1][0]!='-' || argv[1][1] == '\0' || argv[1][2] != '\0') { print_usage_error(); return 1; }
   //Checking what argument was passed, if the argument number is good, and running a function for the desired result
   switch(argv[1][1])
   {
     case 'f':
-      if(argc!=3) { throw_usage_error(); return 1; }
+    {
+      if(argc!=3) { print_usage_error(); return 1; }
       FILE *f = fopen(argv[2], "r");
-      if(f==NULL) { fprintf(stderr, "File error!"); return 1; }
+      if(f==NULL) { perror(argv[2]); return 1; }
       game_loop(f);
       fclose(f);
       break;
+    }
     case 'l':
-      if(argc!=2) { throw_usage_error(); return 1; }
+      if(argc!=2) { print_usage_error(); return 1; }
       display_table();
       break;
     case 'h':
-      if(argc!=2) { throw_usage_error(); return 1; }
+      if(argc!=2) { print_usage_error(); return 1; }
       display_help();
       break;
     default:
-      throw_usage_error(); return 1;
+      print_usage_error(); return 1;
   } 
   
   return 0;
